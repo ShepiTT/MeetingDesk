@@ -35,3 +35,15 @@ MCP 使用 stdio，启动命令为下载的 EXE 的完整路径，参数为 --mc
 Windows 10/11 x64、.NET Framework 4.8 和 Windows 媒体组件。R2T2 需要 Vulkan 显卡驱动。单文件程序首次打开会将内置运行组件解压到当前用户的本地应用数据目录。
 
 已有的 `MEETINGDESK_MODEL_DIR` 设置继续指定 R2T2 的完整目录。设置此变量时，SenseVoice Small 使用该目录的 `SenseVoice-Small` 子目录。音频输入使用 NAudio。[推理引擎](https://github.com/0xShug0/audio.cpp) · [组件许可](notices/)
+
+## 从源码构建
+
+在 Windows x64 上安装 .NET Framework 4.8，从仓库根目录打开 PowerShell，运行下面的命令。
+
+```powershell
+.\Build.ps1 -Portable
+```
+
+单文件程序生成在 `_build\release\MeetingDesk.exe`。首次构建会下载 audio.cpp v0.9.6 和 NAudio 1.10.0，并核对依赖压缩包的 SHA-256。启动程序后，可在「语音模型」中下载所选模型。
+
+如需生成安装包，请先安装 Inno Setup 6，再运行 `.\Build.ps1 -Package`。安装包会输出到仓库上一级的 `outputs` 目录。
